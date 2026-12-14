@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finalizar compra · Restaure</title><meta name="description" content="Compre o desafio de 40 dias do Restaure.">
+<meta name="theme-color" content="#FBF5EC">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Finalizar compra · Restaure"><meta property="og:description" content="Compre o desafio de 40 dias do Restaure.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head><body>
+<header class="barra barra-checkout"><div class="cx">
+<a href="/desafio/" class="marca"><svg viewBox="10 2 44 60" role="img" aria-label="Restaure"><g fill="none" stroke-linecap="round" stroke-width="4.5"><path d="M32 58 C20 52 15 41 25 32 C33 25 39 17 32 6" stroke="#B4532F"/><path d="M32 58 C44 52 49 41 39 32 C31 25 25 17 32 6" stroke="#C9963F"/></g></svg><span>Restaure</span></a>
+<p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Compra segura</p>
+</div></header>
+
+<main class="checkout"><div class="cx">
+<ol class="etapas" id="etapas"><li class="atual"><span>1</span>Seus dados</li><li class=""><span>2</span>Pagamento</li><li class=""><span>3</span>Criar senha</li></ol>
+<p class="rascunho"><b>Em breve.</b> A venda ainda não está aberta. O formulário abaixo ainda não gera cobrança.</p>
+<div class="colunas">
+<section class="painel">
+<h1>Seus dados</h1>
+<p class="sub">É com este e-mail que você vai entrar no app.</p>
+<form id="f" class="formulario" novalidate>
+<label>Nome completo<input id="nome" name="nome" autocomplete="name" required maxlength="80"></label>
+<label>E-mail<input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="voce@exemplo.com"><small>Confira antes de continuar: ele será o seu login.</small></label>
+<label>CPF<input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" required maxlength="14" placeholder="000.000.000-00"><small>Exigido para emitir a cobrança. Vai direto para o Asaas e não fica guardado conosco.</small></label>
+<p id="erro" class="erro" role="alert" hidden></p>
+<button id="ir" class="botao" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="ir-texto">Ir para o pagamento</span></button>
+<div class="meios"><span>Pix</span><span>Cartão de crédito</span><span>Boleto</span></div>
+<p class="nota">Você escolhe a forma de pagamento na próxima tela, no ambiente do Asaas, instituição de pagamento que processa a cobrança. Depois de pagar, você volta para cá e cria a sua senha.</p>
+<p class="nota">Ao continuar você concorda com os <a href="/termos/">Termos de uso</a> e a <a href="/privacidade/">Política de Privacidade</a>.</p>
+</form>
+</section>
+<aside class="resumo" aria-label="Resumo do pedido">
+<h2>Resumo do pedido</h2>
+<div class="produto"><img src="/img/icone-app.png" alt="" width="56" height="56"><div><b>Restaure: desafio de 40 dias</b><span>Acesso para o casal, na web e no celular</span></div></div>
+<ul class="inclui">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Os 40 dias: um gesto, uma pergunta e uma oração por dia</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Seu cônjuge entra com um código de convite, sem pagar de novo</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem mensalidade e sem renovação automática</li>
+</ul>
+<dl class="conta">
+<div><dt>Desafio de 40 dias</dt><dd>R$ 37,00</dd></div>
+<div class="total"><dt>Total</dt><dd>R$ 37,00<small>pagamento único, sem assinatura</small></dd></div>
+</dl>
+<p class="garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 8.2-7 9.8-4.1-1.6-7-5.4-7-9.8V5.8L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>7 dias para desistir.</b> Se não for para vocês, peça o dinheiro de volta dentro de 7 dias da compra.</span></p>
+</aside>
+</div>
+</div></main>
+<script>
+var FUNCAO = "https://qrswbqluchvaxojjfkka.supabase.co/functions/v1/compra-restaure", CHAVE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc3dicWx1Y2h2YXhvampma2thIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODc3NjIsImV4cCI6MjExMjI2Mzc2Mn0.bAzVfu2_aJeBaSwucGVO8XJHLin5q6ttOSO_7b8CYOI", APP = "";
+function chamar(corpo) {
+  if (!FUNCAO) return Promise.resolve({ erro: 'O pagamento ainda não está disponível.' });
+  return fetch(FUNCAO, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CHAVE, Authorization: 'Bearer ' + CHAVE }, body: JSON.stringify(corpo) })
+    .then(function (r) { return r.json().catch(function () { return { erro: 'Não deu certo agora. Tente de novo.' }; }); })
+    .catch(function () { return { erro: 'Sem conexão. Confira a internet e tente de novo.' }; });
+}
+function mostrar(id, texto) { var el = document.getElementById(id); el.textContent = texto || ''; el.hidden = !texto; }
+</script>
+<script>
+var cpf = document.getElementById('cpf');
+cpf.addEventListener('input', function () {
+  var d = cpf.value.replace(/\D/g, '').slice(0, 11);
+  cpf.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+});
+document.getElementById('f').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var b = document.getElementById('ir');
+  mostrar('erro', '');
+  var bt = document.getElementById('ir-texto');
+  b.disabled = true; bt.textContent = 'Gerando a cobrança...';
+  chamar({ acao: 'criar', nome: document.getElementById('nome').value, email: document.getElementById('email').value, cpf: cpf.value }).then(function (r) {
+    if (r.url && r.token) {
+      try { localStorage.setItem('restaure:compra', r.token); } catch (e) {}
+      location.href = r.url;
+      return;
+    }
+    b.disabled = false; bt.textContent = 'Ir para o pagamento';
+    if (r.jaComprou) mostrar('erro', r.temConta ? 'Este e-mail já tem acesso ao Restaure. É só entrar no app com o seu e-mail e a sua senha.' : 'Este e-mail já tem uma compra paga. Volte pelo link que apareceu depois do pagamento para criar a senha, ou fale com o suporte.');
+    else mostrar('erro', r.erro || 'Não deu certo agora. Tente de novo.');
+  });
+});
+</script>
+<footer class="rod-checkout"><div class="cx">
+<div class="rod-links"><a href="/suporte/">Suporte</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a></div>
+<p>Restaure é uma marca de BARCELOS DESENVOLVIMENTO LTDA (Grupo Barcelos) · CNPJ 36.475.633/0001-01 · Palhoça/SC</p>
+</div></footer>
+</body></html>

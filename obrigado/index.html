@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sua compra · Restaure</title><meta name="description" content="Confirmação da compra do Restaure.">
+<meta name="theme-color" content="#FBF5EC">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Sua compra · Restaure"><meta property="og:description" content="Confirmação da compra do Restaure.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head><body>
+<header class="barra barra-checkout"><div class="cx">
+<a href="/desafio/" class="marca"><svg viewBox="10 2 44 60" role="img" aria-label="Restaure"><g fill="none" stroke-linecap="round" stroke-width="4.5"><path d="M32 58 C20 52 15 41 25 32 C33 25 39 17 32 6" stroke="#B4532F"/><path d="M32 58 C44 52 49 41 39 32 C31 25 25 17 32 6" stroke="#C9963F"/></g></svg><span>Restaure</span></a>
+<p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Compra segura</p>
+</div></header>
+
+<main class="checkout"><div class="cx estreito">
+<ol class="etapas" id="etapas"><li class="feita"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Seus dados</li><li class="atual"><span>2</span>Pagamento</li><li class=""><span>3</span>Criar senha</li></ol>
+<div class="painel">
+<section id="esperando">
+<p class="rotulo">Sua compra</p>
+<h1><span class="girando" aria-hidden="true"></span>Conferindo o pagamento...</h1>
+<p>Assim que o pagamento for confirmado, esta página muda sozinha. No Pix isso costuma levar poucos segundos. No boleto pode levar até 3 dias úteis: guarde o endereço desta página para voltar depois.</p>
+<p id="pagar" hidden><a id="fatura" class="botao" href="#">Abrir a cobrança de novo</a></p>
+</section>
+<section id="criar" hidden>
+<p class="rotulo">Pagamento confirmado</p>
+<h1>Agora crie a sua senha</h1>
+<p>Sua conta é o e-mail <b id="email"></b>. Com ele e a senha abaixo você entra no Restaure na web e no celular.</p>
+<form id="f" class="formulario" novalidate>
+<label>Crie uma senha<input id="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><small>Pelo menos 8 caracteres. Guarde bem: ainda não enviamos e-mail para recuperar senha.</small></label>
+<label>Repita a senha<input id="senha2" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+<p id="erro" class="erro" role="alert" hidden></p>
+<button id="ir" class="botao" type="submit">Criar minha conta</button>
+</form>
+</section>
+<section id="pronto" hidden>
+<p class="rotulo">Tudo certo</p>
+<h1 id="pronto-titulo">Sua conta está criada</h1>
+<p id="pronto-texto"></p>
+<p class="rascunho"><b>Em breve.</b> O endereço para entrar no app será publicado aqui.</p>
+<p class="nota">Para o seu cônjuge participar, não precisa comprar de novo: dentro do app, em "Nós dois", você gera um código de convite.</p>
+</section>
+<section id="problema" hidden>
+<p class="rotulo">Sua compra</p>
+<h1 id="problema-titulo">Não achamos esta compra</h1>
+<p id="problema-texto">Abra esta página pelo mesmo navegador em que você comprou, ou fale com o <a href="/suporte/">suporte</a>.</p>
+</section>
+</div>
+</div></main>
+<script>
+var FUNCAO = "https://qrswbqluchvaxojjfkka.supabase.co/functions/v1/compra-restaure", CHAVE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc3dicWx1Y2h2YXhvampma2thIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODc3NjIsImV4cCI6MjExMjI2Mzc2Mn0.bAzVfu2_aJeBaSwucGVO8XJHLin5q6ttOSO_7b8CYOI", APP = "";
+function chamar(corpo) {
+  if (!FUNCAO) return Promise.resolve({ erro: 'O pagamento ainda não está disponível.' });
+  return fetch(FUNCAO, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CHAVE, Authorization: 'Bearer ' + CHAVE }, body: JSON.stringify(corpo) })
+    .then(function (r) { return r.json().catch(function () { return { erro: 'Não deu certo agora. Tente de novo.' }; }); })
+    .catch(function () { return { erro: 'Sem conexão. Confira a internet e tente de novo.' }; });
+}
+function mostrar(id, texto) { var el = document.getElementById(id); el.textContent = texto || ''; el.hidden = !texto; }
+</script>
+<script>
+var token = new URLSearchParams(location.search).get('t');
+try { token = token || localStorage.getItem('restaure:compra'); if (token) localStorage.setItem('restaure:compra', token); } catch (e) {}
+var telas = ['esperando', 'criar', 'pronto', 'problema'];
+var CERTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function tela(qual) {
+  telas.forEach(function (t) { document.getElementById(t).hidden = t !== qual; });
+  var passo = qual === 'criar' ? 3 : qual === 'pronto' ? 4 : 2;
+  [].forEach.call(document.querySelectorAll('#etapas li'), function (li, i) {
+    li.className = i + 1 < passo ? 'feita' : i + 1 === passo ? 'atual' : '';
+    li.querySelector('span').innerHTML = i + 1 < passo ? CERTO : i + 1;
+  });
+  document.getElementById('etapas').hidden = qual === 'problema';
+}
+function pronto(email, existente) {
+  document.getElementById('pronto-titulo').textContent = existente ? 'Seu acesso está liberado' : 'Sua conta está criada';
+  document.getElementById('pronto-texto').textContent = existente
+    ? 'O e-mail ' + email + ' já tinha uma conta conosco. O acesso ao Restaure foi liberado nela: entre com esse e-mail e a senha que você já usa.'
+    : 'Entre no Restaure com o e-mail ' + email + ' e a senha que você acabou de criar.';
+  tela('pronto');
+}
+var tentativas = 0;
+function conferir() {
+  chamar({ acao: 'situacao', token: token }).then(function (r) {
+    if (r.status === 'paga') {
+      if (r.temConta) return pronto(r.email, false);
+      document.getElementById('email').textContent = r.email;
+      return tela('criar');
+    }
+    if (r.status === 'estornada') {
+      document.getElementById('problema-titulo').textContent = 'Esta compra foi estornada';
+      document.getElementById('problema-texto').textContent = 'O pagamento foi devolvido e o acesso foi encerrado. Se isso não era o esperado, fale com o suporte.';
+      return tela('problema');
+    }
+    if (r.status === 'pendente') {
+      if (r.url) { document.getElementById('fatura').href = r.url; document.getElementById('pagar').hidden = false; }
+      tentativas++;
+      setTimeout(conferir, tentativas < 30 ? 4000 : 15000);
+      return;
+    }
+    if (tentativas++ < 3 && !/encontrada/.test(r.erro || '')) return setTimeout(conferir, 5000);
+    tela('problema');
+  });
+}
+if (token) conferir(); else tela('problema');
+document.getElementById('f').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var s1 = document.getElementById('senha').value, s2 = document.getElementById('senha2').value, b = document.getElementById('ir');
+  if (s1.length < 8) return mostrar('erro', 'A senha precisa ter pelo menos 8 caracteres.');
+  if (s1 !== s2) return mostrar('erro', 'As duas senhas não estão iguais.');
+  mostrar('erro', ''); b.disabled = true; b.textContent = 'Criando a conta...';
+  chamar({ acao: 'conta', token: token, senha: s1 }).then(function (r) {
+    if (r.criada || r.contaExistente) return pronto(r.email, Boolean(r.contaExistente));
+    b.disabled = false; b.textContent = 'Criar minha conta';
+    mostrar('erro', r.erro || 'Não deu certo agora. Tente de novo.');
+  });
+});
+</script>
+<footer class="rod-checkout"><div class="cx">
+<div class="rod-links"><a href="/suporte/">Suporte</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a></div>
+<p>Restaure é uma marca de BARCELOS DESENVOLVIMENTO LTDA (Grupo Barcelos) · CNPJ 36.475.633/0001-01 · Palhoça/SC</p>
+</div></footer>
+</body></html>
