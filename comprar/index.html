@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css">
-</head><body>
+</head><body class="pg-checkout">
+<div class="luzes" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="barra barra-checkout"><div class="cx">
 <a href="/desafio/" class="marca"><svg viewBox="10 2 44 60" role="img" aria-label="Restaure"><g fill="none" stroke-linecap="round" stroke-width="4.5"><path d="M32 58 C20 52 15 41 25 32 C33 25 39 17 32 6" stroke="#B4532F"/><path d="M32 58 C44 52 49 41 39 32 C31 25 25 17 32 6" stroke="#C9963F"/></g></svg><span>Restaure</span></a>
 <p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Compra segura</p>
@@ -23,12 +24,12 @@
 <h1>Seus dados</h1>
 <p class="sub">É com este e-mail que você vai entrar no app.</p>
 <form id="f" class="formulario" novalidate>
-<label>Nome completo<input id="nome" name="nome" autocomplete="name" required maxlength="80"></label>
-<label>E-mail<input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="voce@exemplo.com"><small>Confira antes de continuar: ele será o seu login.</small></label>
-<label>CPF<input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" required maxlength="14" placeholder="000.000.000-00"><small>Exigido para emitir a cobrança. Vai direto para o Asaas e não fica guardado conosco.</small></label>
+<label>Nome completo<span class="campo"><input id="nome" name="nome" autocomplete="name" required maxlength="80" placeholder="Como está no seu documento"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></label>
+<label>E-mail<span class="campo"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="voce@exemplo.com"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><small>Confira antes de continuar: ele será o seu login.</small></label>
+<label>CPF<span class="campo"><input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" required maxlength="14" placeholder="000.000.000-00"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><small>Exigido para emitir a cobrança. Vai direto para o Asaas e não fica guardado conosco.</small></label>
 <p id="erro" class="erro" role="alert" hidden></p>
 <button id="ir" class="botao" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="ir-texto">Ir para o pagamento</span></button>
-<div class="meios"><span>Pix</span><span>Cartão de crédito</span><span>Boleto</span></div>
+<div class="meios"><span><b>Pix</b> na hora</span><span><b>Cartão</b> de crédito</span><span><b>Boleto</b></span></div>
 <p class="nota">Você escolhe a forma de pagamento na próxima tela, no ambiente do Asaas, instituição de pagamento que processa a cobrança. Depois de pagar, você volta para cá e cria a sua senha.</p>
 <p class="nota">Ao continuar você concorda com os <a href="/termos/">Termos de uso</a> e a <a href="/privacidade/">Política de Privacidade</a>.</p>
 </form>
@@ -64,6 +65,16 @@ var cpf = document.getElementById('cpf');
 cpf.addEventListener('input', function () {
   var d = cpf.value.replace(/\D/g, '').slice(0, 11);
   cpf.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+});
+function cpfOk(v) {
+  var d = v.replace(/\D/g, ''); if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  for (var t = 9; t < 11; t++) { for (var s = 0, i = 0; i < t; i++) s += d[i] * (t + 1 - i); if (((s * 10) % 11) % 10 != d[t]) return false; }
+  return true;
+}
+var regras = { nome: function (v) { return v.trim().split(/\s+/).length > 1 && v.trim().length > 4; }, email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, cpf: cpfOk };
+Object.keys(regras).forEach(function (id) {
+  var el = document.getElementById(id);
+  el.addEventListener('input', function () { el.parentNode.classList.toggle('valido', regras[id](el.value)); });
 });
 document.getElementById('f').addEventListener('submit', function (ev) {
   ev.preventDefault();
