@@ -23,7 +23,8 @@
 <p class="rotulo">Sua compra</p>
 <h1><span class="girando" aria-hidden="true"></span>Conferindo o pagamento...</h1>
 <p>Assim que o pagamento for confirmado, esta página muda sozinha. No Pix isso costuma levar poucos segundos. No boleto pode levar até 3 dias úteis: guarde o endereço desta página para voltar depois.</p>
-<p id="pagar" hidden><a id="fatura" class="botao" href="#">Abrir a cobrança de novo</a></p>
+<p id="pagar" hidden><a class="botao" href="/comprar/">Ver o Pix de novo</a></p>
+<p class="nota" id="pagar2" hidden>Vai pagar com cartão ou boleto? <a id="fatura" href="#">Abrir a página do Asaas</a>.</p>
 </section>
 <section id="criar" hidden>
 <p class="rotulo">Pagamento confirmado</p>
@@ -95,7 +96,7 @@ function conferir() {
       return tela('problema');
     }
     if (r.status === 'pendente') {
-      if (r.url) { document.getElementById('fatura').href = r.url; document.getElementById('pagar').hidden = false; }
+      if (r.url) { document.getElementById('fatura').href = r.url; document.getElementById('pagar').hidden = false; document.getElementById('pagar2').hidden = false; }
       tentativas++;
       setTimeout(conferir, tentativas < 30 ? 4000 : 15000);
       return;

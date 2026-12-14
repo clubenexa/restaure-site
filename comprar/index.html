@@ -18,9 +18,9 @@
 
 <main class="checkout"><div class="cx">
 <ol class="etapas" id="etapas"><li class="atual"><span>1</span>Seus dados</li><li class=""><span>2</span>Pagamento</li><li class=""><span>3</span>Criar senha</li></ol>
-<p class="rascunho"><b>Em breve.</b> A venda ainda não está aberta. O formulário abaixo ainda não gera cobrança.</p>
+<p class="rascunho"><b>Em breve.</b> A venda ainda não está aberta ao público: o app ainda não está no ar. Não compre por enquanto.</p>
 <div class="colunas">
-<section class="painel">
+<section class="painel" id="dados">
 <h1>Seus dados</h1>
 <p class="sub">É com este e-mail que você vai entrar no app.</p>
 <form id="f" class="formulario" novalidate>
@@ -30,9 +30,22 @@
 <p id="erro" class="erro" role="alert" hidden></p>
 <button id="ir" class="botao" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="ir-texto">Ir para o pagamento</span></button>
 <div class="meios"><span><b>Pix</b> na hora</span><span><b>Cartão</b> de crédito</span><span><b>Boleto</b></span></div>
-<p class="nota">Você escolhe a forma de pagamento na próxima tela, no ambiente do Asaas, instituição de pagamento que processa a cobrança. Depois de pagar, você volta para cá e cria a sua senha.</p>
+<p class="nota">Na próxima etapa o Pix aparece aqui mesmo, com QR code e código para copiar. Depois de pagar, você cria a sua senha.</p>
 <p class="nota">Ao continuar você concorda com os <a href="/termos/">Termos de uso</a> e a <a href="/privacidade/">Política de Privacidade</a>.</p>
 </form>
+</section>
+<section class="painel" id="pagar" hidden>
+<h1>Pague com Pix</h1>
+<p class="sub">Abra o app do seu banco, escolha Pix e aponte a câmera para o código.</p>
+<div class="pix">
+<div class="qr"><img id="qr" alt="QR code do Pix" width="220" height="220"></div>
+<p class="pix-valor"><b>R$ 37,00</b><span>pagamento único</span></p>
+<label class="copia">Ou copie o código Pix<span class="campo"><input id="codigo" readonly aria-label="Código Pix copia e cola"></span></label>
+<button id="copiar" class="botao" type="button"><span id="copiar-texto">Copiar código Pix</span></button>
+<p class="esperando" role="status"><span class="girando" aria-hidden="true"></span>Aguardando o pagamento. Esta página avança sozinha.</p>
+</div>
+<p class="nota">Prefere cartão de crédito ou boleto? <a id="outra" href="#" rel="noopener">Pagar na página do Asaas</a>, instituição de pagamento que processa a cobrança.</p>
+<p class="nota"><a id="refazer" href="#">Corrigir meus dados</a></p>
 </section>
 <aside class="resumo" aria-label="Resumo do pedido">
 <h2>Resumo do pedido</h2>
@@ -76,19 +89,63 @@ Object.keys(regras).forEach(function (id) {
   var el = document.getElementById(id);
   el.addEventListener('input', function () { el.parentNode.classList.toggle('valido', regras[id](el.value)); });
 });
+var token = null, relogio = null;
+try { token = localStorage.getItem('restaure:compra'); } catch (e) {}
+function etapa(n) {
+  [].forEach.call(document.querySelectorAll('#etapas li'), function (li, i) {
+    li.className = i + 1 < n ? 'feita' : i + 1 === n ? 'atual' : '';
+    li.querySelector('span').innerHTML = i + 1 < n ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : i + 1;
+  });
+}
+function esperar() {
+  clearTimeout(relogio);
+  relogio = setTimeout(function () {
+    chamar({ acao: 'situacao', token: token }).then(function (r) {
+      if (r.status === 'paga') { location.href = '/obrigado/?t=' + encodeURIComponent(token); return; }
+      esperar();
+    });
+  }, 4000);
+}
+function mostrarPix(r) {
+  document.getElementById('qr').src = 'data:image/png;base64,' + r.pix.imagem;
+  document.getElementById('codigo').value = r.pix.copiaCola;
+  document.getElementById('outra').href = r.url || '#';
+  document.getElementById('dados').hidden = true;
+  document.getElementById('pagar').hidden = false;
+  document.querySelector('.colunas').classList.add('pagando');
+  etapa(2); window.scrollTo(0, 0); esperar();
+}
+document.getElementById('copiar').addEventListener('click', function () {
+  var c = document.getElementById('codigo'), t = document.getElementById('copiar-texto');
+  function feito() { t.textContent = 'Código copiado'; setTimeout(function () { t.textContent = 'Copiar código Pix'; }, 2500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.value).then(feito, function () { c.select(); });
+  else { c.select(); try { document.execCommand('copy'); feito(); } catch (e) {} }
+});
+document.getElementById('codigo').addEventListener('focus', function () { this.select(); });
+document.getElementById('refazer').addEventListener('click', function (ev) {
+  ev.preventDefault(); clearTimeout(relogio); token = null;
+  try { localStorage.removeItem('restaure:compra'); } catch (e) {}
+  document.getElementById('pagar').hidden = true; document.getElementById('dados').hidden = false; document.querySelector('.colunas').classList.remove('pagando'); etapa(1);
+});
+// Quem volta para esta página com uma compra em aberto reencontra o mesmo Pix.
+if (token) chamar({ acao: 'situacao', token: token, pix: true }).then(function (r) {
+  if (r.status === 'paga') location.href = '/obrigado/?t=' + encodeURIComponent(token);
+  else if (r.status === 'pendente' && r.pix) mostrarPix(r);
+});
 document.getElementById('f').addEventListener('submit', function (ev) {
   ev.preventDefault();
   var b = document.getElementById('ir');
   mostrar('erro', '');
   var bt = document.getElementById('ir-texto');
-  b.disabled = true; bt.textContent = 'Gerando a cobrança...';
+  b.disabled = true; bt.textContent = 'Gerando o Pix...';
   chamar({ acao: 'criar', nome: document.getElementById('nome').value, email: document.getElementById('email').value, cpf: cpf.value }).then(function (r) {
-    if (r.url && r.token) {
-      try { localStorage.setItem('restaure:compra', r.token); } catch (e) {}
-      location.href = r.url;
-      return;
-    }
     b.disabled = false; bt.textContent = 'Ir para o pagamento';
+    if (r.token) {
+      token = r.token;
+      try { localStorage.setItem('restaure:compra', r.token); } catch (e) {}
+      if (r.pix) return mostrarPix(r);
+      if (r.url) { location.href = r.url; return; }
+    }
     if (r.jaComprou) mostrar('erro', r.temConta ? 'Este e-mail já tem acesso ao Restaure. É só entrar no app com o seu e-mail e a sua senha.' : 'Este e-mail já tem uma compra paga. Volte pelo link que apareceu depois do pagamento para criar a senha, ou fale com o suporte.');
     else mostrar('erro', r.erro || 'Não deu certo agora. Tente de novo.');
   });
