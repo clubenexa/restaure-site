@@ -41,7 +41,7 @@
 <p class="rotulo">Tudo certo</p>
 <h1 id="pronto-titulo">Sua conta está criada</h1>
 <p id="pronto-texto"></p>
-<p class="rascunho"><b>Em breve.</b> O endereço para entrar no app será publicado aqui.</p>
+<a class="botao" href="https://app.apprestaure.com.br">Entrar no app</a>
 <p class="nota">Para o seu cônjuge participar, não precisa comprar de novo: dentro do app, em "Nós dois", você gera um código de convite.</p>
 </section>
 <section id="problema" hidden>
@@ -52,7 +52,7 @@
 </div>
 </div></main>
 <script>
-var FUNCAO = "https://qrswbqluchvaxojjfkka.supabase.co/functions/v1/compra-restaure", CHAVE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc3dicWx1Y2h2YXhvampma2thIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODc3NjIsImV4cCI6MjExMjI2Mzc2Mn0.bAzVfu2_aJeBaSwucGVO8XJHLin5q6ttOSO_7b8CYOI", APP = "";
+var FUNCAO = "https://qrswbqluchvaxojjfkka.supabase.co/functions/v1/compra-restaure", CHAVE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc3dicWx1Y2h2YXhvampma2thIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODc3NjIsImV4cCI6MjExMjI2Mzc2Mn0.bAzVfu2_aJeBaSwucGVO8XJHLin5q6ttOSO_7b8CYOI", APP = "https://app.apprestaure.com.br";
 function chamar(corpo) {
   if (!FUNCAO) return Promise.resolve({ erro: 'O pagamento ainda não está disponível.' });
   return fetch(FUNCAO, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CHAVE, Authorization: 'Bearer ' + CHAVE }, body: JSON.stringify(corpo) })
