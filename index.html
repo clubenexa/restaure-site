@@ -27,12 +27,15 @@
 <div class="cel"><img src="/img/tela-hoje.jpg" alt="Tela Hoje do app, com o dia atual do desafio e o progresso do cônjuge" width="750" height="1624" loading="lazy"></div>
 </div></section>
 
-<section class="uniao" id="uniao"><div class="cx">
-<svg class="uniao-chama" viewBox="-6 -4 76 70" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="4.5"><path class="lado-a" d="M32 58 C20 52 15 41 25 32 C33 25 39 17 32 6" stroke="#B4532F"/><path class="lado-b" d="M32 58 C44 52 49 41 39 32 C31 25 25 17 32 6" stroke="#C9963F"/></g></svg>
-<p class="rotulo">O que se afastou, Deus junta de novo</p>
-<h2>Cada um foi para um lado. Nos 40 dias, vocês voltam a caminhar juntos.</h2>
-<p class="sub">Vocês dão um passo por dia. O Espírito Santo faz o que nenhum dos dois consegue sozinho.</p>
+<section class="uniao" id="uniao"><div class="uniao-palco"><div class="cx">
+<svg class="uniao-chama" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="3.6"><path class="lado-a" pathLength="1" d="M32 58 C12.8 48.4 4.8 36.8 20.8 28.8 C33.6 22.4 43.2 16.4 32 6" stroke="#B4532F"/><path class="lado-b" pathLength="1" d="M32 58 C51.2 48.4 59.2 36.8 43.2 28.8 C30.4 22.4 20.8 16.4 32 6" stroke="#C9963F"/></g><circle class="ponto-inicio" cx="32" cy="58" r="2.6" fill="#B4532F"/><circle class="ponto-fim" cx="32" cy="6" r="2.6" fill="#EDC77E"/></svg>
+<div class="uniao-falas">
+<p class="fala f1">Vocês começaram juntos.</p>
+<p class="fala f2">A vida foi levando cada um para um lado.</p>
+<p class="fala f3">E o Espírito Santo junta vocês de novo.</p>
 </div>
+<p class="sub">Nos 40 dias, vocês dão um passo por dia. Ele faz o que nenhum dos dois consegue sozinho.</p>
+</div></div>
 <script>
 (function () {
   var cena = document.getElementById('uniao');
@@ -40,9 +43,9 @@
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mover() {
     var r = cena.getBoundingClientRect(), vh = window.innerHeight;
-    var p = quieto ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+    var p = quieto ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
     cena.style.setProperty('--p', p.toFixed(3));
-    cena.classList.toggle('unida', p > 0.97);
+    cena.dataset.fase = p < 0.2 ? '1' : p < 0.75 ? '2' : '3';
   }
   window.addEventListener('scroll', mover, { passive: true });
   window.addEventListener('resize', mover);
