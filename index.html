@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Restaure: 40 dias para o casal voltar a jogar no mesmo time</title><meta name="description" content="Um desafio de 40 dias para o casal se reaproximar: um gesto, uma pergunta e uma oração por dia.">
+<title>Restaure: antes de desistir do casamento, dê 40 dias</title><meta name="description" content="Um desafio de 40 dias para o casamento que está por um fio: um passo simples e uma oração por dia, sozinho ou em casal.">
 <meta name="theme-color" content="#FBF5EC">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta property="og:title" content="Restaure: 40 dias para o casal voltar a jogar no mesmo time"><meta property="og:description" content="Um desafio de 40 dias para o casal se reaproximar: um gesto, uma pergunta e uma oração por dia.">
+<meta property="og:title" content="Restaure: antes de desistir do casamento, dê 40 dias"><meta property="og:description" content="Um desafio de 40 dias para o casamento que está por um fio: um passo simples e uma oração por dia, sozinho ou em casal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css">
@@ -19,12 +19,48 @@
 <section class="heroi"><div class="cx">
 <div>
 <p class="rotulo">Desafio de 40 dias para casais</p>
-<h1>O problema de um lado. Vocês dois do outro.</h1>
-<p class="chamada">O Restaure é um caminho de 40 dias para o casal se reaproximar e voltar a conversar. Todo dia tem um gesto simples, uma pergunta para fazer ao seu cônjuge e uma oração.</p>
+<h1>Seu casamento está por um fio? Antes de desistir, dê 40 dias.</h1>
+<p class="chamada">Todo dia, um passo simples: uma atitude, uma pergunta para fazer ao seu marido ou à sua esposa e uma oração. Dá para fazer sozinho ou em casal.</p>
 <a class="botao" href="/desafio/">Quero começar os 40 dias</a>
 <p class="nota">Funciona no navegador do celular. Em breve também na App Store e no Google Play.</p>
 </div>
 <div class="cel"><img src="/img/tela-hoje.jpg" alt="Tela Hoje do app, com o dia atual do desafio e o progresso do cônjuge" width="750" height="1624" loading="lazy"></div>
+</div></section>
+
+<section class="uniao" id="uniao"><div class="cx">
+<svg class="uniao-chama" viewBox="-6 -4 76 70" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="4.5"><path class="lado-a" d="M32 58 C20 52 15 41 25 32 C33 25 39 17 32 6" stroke="#B4532F"/><path class="lado-b" d="M32 58 C44 52 49 41 39 32 C31 25 25 17 32 6" stroke="#C9963F"/></g></svg>
+<p class="rotulo">O que se afastou, Deus junta de novo</p>
+<h2>Cada um foi para um lado. Nos 40 dias, vocês voltam a caminhar juntos.</h2>
+<p class="sub">Vocês dão um passo por dia. O Espírito Santo faz o que nenhum dos dois consegue sozinho.</p>
+</div>
+<script>
+(function () {
+  var cena = document.getElementById('uniao');
+  if (!cena) return;
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mover() {
+    var r = cena.getBoundingClientRect(), vh = window.innerHeight;
+    var p = quieto ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+    cena.style.setProperty('--p', p.toFixed(3));
+    cena.classList.toggle('unida', p > 0.97);
+  }
+  window.addEventListener('scroll', mover, { passive: true });
+  window.addEventListener('resize', mover);
+  mover();
+})();
+</script>
+</section>
+
+<section><div class="cx">
+<p class="rotulo">Para quem é</p>
+<h2>Se a sua casa anda assim, o Restaure é para você</h2>
+<div class="grade">
+<div class="cartao"><h3>Vocês não fazem mais sexo</h3><p>Dormem na mesma cama, mas parecem dois estranhos.</p></div>
+<div class="cartao"><h3>Vocês brigam por tudo</h3><p>Qualquer coisa vira discussão, e ninguém escuta ninguém.</p></div>
+<div class="cartao"><h3>Os filhos já perceberam</h3><p>Não dá mais para esconder o clima pesado dentro de casa.</p></div>
+<div class="cartao"><h3>Já pensaram em divórcio</h3><p>A palavra já passou pela cabeça, ou já saiu da boca.</p></div>
+</div>
+<p class="frase" style="margin-top:56px">Está esperando um sinal para pedir o divórcio? Este é o sinal para não pedir.<small><a href="/desafio/">Conheça os 40 dias</a></small></p>
 </div></section>
 
 <section id="como"><div class="cx">
@@ -68,6 +104,8 @@
 
 <section><div class="cx">
 <p class="frase">O cordão de três dobras não se rompe com facilidade.<small>Eclesiastes 4:12</small></p>
+<div class="fim-cta"><a class="botao" href="/desafio/">Quero começar os 40 dias</a>
+<p class="nota">R$ 37, pagamento único, sem assinatura. Sozinho ou em casal.</p></div>
 </div></section>
 
 <section><div class="cx">
