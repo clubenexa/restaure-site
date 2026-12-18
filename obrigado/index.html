@@ -22,7 +22,7 @@
 <section id="esperando">
 <p class="rotulo">Sua compra</p>
 <h1><span class="girando" aria-hidden="true"></span>Conferindo o pagamento...</h1>
-<p>Assim que o pagamento for confirmado, esta página muda sozinha. No Pix isso costuma levar poucos segundos. No boleto pode levar até 3 dias úteis: guarde o endereço desta página para voltar depois.</p>
+<p>Assim que o pagamento for confirmado, esta página muda sozinha. No Pix isso costuma levar poucos segundos. No boleto pode levar até 3 dias úteis. Quando o pagamento cair, você também recebe no seu e-mail o link para criar a senha.</p>
 <p id="pagar" hidden><a class="botao" href="/comprar/">Ver o Pix de novo</a></p>
 <p class="nota" id="pagar2" hidden>Vai pagar com cartão ou boleto? <a id="fatura" href="#">Abrir a página do Asaas</a>.</p>
 </section>
@@ -31,7 +31,7 @@
 <h1>Agora crie a sua senha</h1>
 <p>Sua conta é o e-mail <b id="email"></b>. Com ele e a senha abaixo você entra no Restaure na web e no celular.</p>
 <form id="f" class="formulario" novalidate>
-<label>Crie uma senha<input id="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><small>Pelo menos 8 caracteres. Guarde bem: ainda não enviamos e-mail para recuperar senha.</small></label>
+<label>Crie uma senha<input id="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><small>Pelo menos 8 caracteres. Guarde bem: ainda não há recuperação de senha automática.</small></label>
 <label>Repita a senha<input id="senha2" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
 <p id="erro" class="erro" role="alert" hidden></p>
 <button id="ir" class="botao" type="submit">Criar minha conta</button>
@@ -47,7 +47,8 @@
 <section id="problema" hidden>
 <p class="rotulo">Sua compra</p>
 <h1 id="problema-titulo">Não achamos esta compra</h1>
-<p id="problema-texto">Abra esta página pelo mesmo navegador em que você comprou, ou fale com o <a href="/suporte/">suporte</a>.</p>
+<p id="problema-texto">Abra esta página pelo link que enviamos para o seu e-mail, ou peça o link de novo.</p>
+<p id="problema-acao"><a class="botao" href="/acesso/">Receber o link por e-mail</a></p>
 </section>
 </div>
 </div></main>
@@ -93,6 +94,7 @@ function conferir() {
     if (r.status === 'estornada') {
       document.getElementById('problema-titulo').textContent = 'Esta compra foi estornada';
       document.getElementById('problema-texto').textContent = 'O pagamento foi devolvido e o acesso foi encerrado. Se isso não era o esperado, fale com o suporte.';
+      document.getElementById('problema-acao').hidden = true;
       return tela('problema');
     }
     if (r.status === 'pendente') {

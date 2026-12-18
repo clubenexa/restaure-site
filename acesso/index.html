@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Receber o link de acesso · Restaure</title><meta name="description" content="Receba por e-mail o link de acesso ao Restaure.">
+<meta name="theme-color" content="#FBF5EC">
+<link rel="icon" href="/img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Receber o link de acesso · Restaure"><meta property="og:description" content="Receba por e-mail o link de acesso ao Restaure.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css?v=a4634160">
+</head><body class="pg-checkout">
+<div class="luzes" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="barra barra-checkout"><div class="cx">
+<a href="/desafio/" class="marca"><svg viewBox="10 2 44 60" role="img" aria-label="Restaure"><g fill="none" stroke-linecap="round" stroke-width="4.5"><path d="M32 58 C20 52 15 41 25 32 C33 25 39 17 32 6" stroke="#B4532F"/><path d="M32 58 C44 52 49 41 39 32 C31 25 25 17 32 6" stroke="#C9963F"/></g></svg><span>Restaure</span></a>
+<p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Compra segura</p>
+</div></header>
+
+<main class="checkout"><div class="cx estreito">
+<div class="painel">
+<section id="pedir">
+<p class="rotulo">Já comprei</p>
+<h1>Receba o link de acesso no seu e-mail</h1>
+<p>Digite o e-mail que você usou na compra. Se o pagamento já caiu, mandamos para ele o link para criar a sua senha. Se a conta já existe, mandamos o endereço para entrar.</p>
+<form id="f" class="formulario" novalidate>
+<label>E-mail da compra<span class="campo"><input id="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="voce@exemplo.com"></span></label>
+<p id="erro" class="erro" role="alert" hidden></p>
+<button id="ir" class="botao" type="submit">Enviar o link</button>
+</form>
+</section>
+<section id="enviado" hidden>
+<p class="rotulo">Pronto</p>
+<h1>Confira o seu e-mail</h1>
+<p>Se existe uma compra paga com <b id="para"></b>, o link chega em alguns minutos. Olhe também a caixa de spam e a aba Promoções.</p>
+<p>Pagou agora há pouco? O Pix costuma cair em segundos, mas o boleto leva até 3 dias úteis.</p>
+<p class="nota">Não chegou depois de 10 minutos? Fale com o <a href="/suporte/">suporte</a>.</p>
+</section>
+</div>
+</div></main>
+<script>
+var FUNCAO = "https://qrswbqluchvaxojjfkka.supabase.co/functions/v1/compra-restaure", CHAVE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc3dicWx1Y2h2YXhvampma2thIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODc3NjIsImV4cCI6MjExMjI2Mzc2Mn0.bAzVfu2_aJeBaSwucGVO8XJHLin5q6ttOSO_7b8CYOI", APP = "https://app.apprestaure.com.br";
+function chamar(corpo) {
+  if (!FUNCAO) return Promise.resolve({ erro: 'O pagamento ainda não está disponível.' });
+  return fetch(FUNCAO, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CHAVE, Authorization: 'Bearer ' + CHAVE }, body: JSON.stringify(corpo) })
+    .then(function (r) { return r.json().catch(function () { return { erro: 'Não deu certo agora. Tente de novo.' }; }); })
+    .catch(function () { return { erro: 'Sem conexão. Confira a internet e tente de novo.' }; });
+}
+function mostrar(id, texto) { var el = document.getElementById(id); el.textContent = texto || ''; el.hidden = !texto; }
+</script>
+<script>
+document.getElementById('f').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var email = document.getElementById('email').value.trim(), b = document.getElementById('ir');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mostrar('erro', 'Confira o e-mail.');
+  mostrar('erro', ''); b.disabled = true; b.textContent = 'Enviando...';
+  chamar({ acao: 'reenviar', email: email }).then(function (r) {
+    b.disabled = false; b.textContent = 'Enviar o link';
+    if (r.ok) { document.getElementById('para').textContent = email; document.getElementById('pedir').hidden = true; document.getElementById('enviado').hidden = false; return; }
+    mostrar('erro', r.erro || 'Não deu certo agora. Tente de novo.');
+  });
+});
+</script>
+<footer class="rod-checkout"><div class="cx">
+<div class="rod-links"><a href="/suporte/">Suporte</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a></div>
+<p>Restaure é uma marca de BARCELOS DESENVOLVIMENTO LTDA (Grupo Barcelos) · CNPJ 36.475.633/0001-01 · Palhoça/SC</p>
+</div></footer>
+</body></html>

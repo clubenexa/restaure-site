@@ -31,6 +31,7 @@
 <button id="ir" class="botao" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="ir-texto">Ir para o pagamento</span></button>
 <div class="meios"><span><b>Pix</b> na hora</span><span><b>Cartão</b> de crédito</span><span><b>Boleto</b></span></div>
 <p class="nota">Na próxima etapa o Pix aparece aqui mesmo, com QR code e código para copiar. Depois de pagar, você cria a sua senha.</p>
+<p class="nota">Já pagou e fechou a página? <a href="/acesso/">Receba o link de acesso por e-mail</a>.</p>
 <p class="nota">Ao continuar você concorda com os <a href="/termos/">Termos de uso</a> e a <a href="/privacidade/">Política de Privacidade</a>.</p>
 </form>
 </section>
@@ -146,7 +147,7 @@ document.getElementById('f').addEventListener('submit', function (ev) {
       if (r.pix) return mostrarPix(r);
       if (r.url) { location.href = r.url; return; }
     }
-    if (r.jaComprou) mostrar('erro', r.temConta ? 'Este e-mail já tem acesso ao Restaure. É só entrar no app com o seu e-mail e a sua senha.' : 'Este e-mail já tem uma compra paga. Volte pelo link que apareceu depois do pagamento para criar a senha, ou fale com o suporte.');
+    if (r.jaComprou) mostrar('erro', r.temConta ? 'Este e-mail já tem acesso ao Restaure. É só entrar no app com o seu e-mail e a sua senha.' : 'Este e-mail já tem uma compra paga. Mandamos para ele o link para criar a sua senha: confira a caixa de entrada e o spam.');
     else mostrar('erro', r.erro || 'Não deu certo agora. Tente de novo.');
   });
 });
