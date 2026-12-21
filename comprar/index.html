@@ -141,7 +141,8 @@ function aba(qual) {
   document.getElementById('com-cartao').hidden = qual !== 'cartao';
 }
 document.getElementById('aba-pix').addEventListener('click', function () { aba('pix'); });
-var ua = navigator.userAgent, eApple = /iPhone|iPad|iPod|Macintosh/.test(ua), eAndroid = /Android/.test(ua);
+// No celular, o nome da carteira daquele aparelho. No computador (Mac ou Windows), os dois: depende do navegador.
+var ua = navigator.userAgent, eApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), eAndroid = /Android/.test(ua);
 var textoCarteira = eAndroid ? 'Pagar com Google Pay' : eApple ? 'Pagar com Apple Pay' : 'Pagar com Apple Pay ou Google Pay';
 document.getElementById('carteira-texto').textContent = textoCarteira;
 document.getElementById('carteira').addEventListener('click', function () {
