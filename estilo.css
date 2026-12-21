@@ -321,3 +321,11 @@ a.botao:hover { animation-play-state: paused; }
 .aba { font: 700 15px/1 var(--corpo); color: var(--suave); background: transparent; border: 0; border-radius: 999px; padding: 12px 10px; cursor: pointer; }
 .aba.atual { background: var(--terracota); color: var(--creme); box-shadow: 0 6px 16px rgba(180, 83, 47, 0.25); }
 .formulario .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Apple Pay / Google Pay (abre a fatura do Asaas) */
+.botao-carteira { display: block; width: 100%; background: #111; color: #fff; border: 0; border-radius: 999px; padding: 17px 24px; font: 700 17px/1 var(--corpo); cursor: pointer; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
+.botao-carteira:hover { background: #000; }
+.botao-carteira:disabled { opacity: 0.7; cursor: wait; }
+.carteira-nota { margin-top: 10px; text-align: center; }
+.ou { display: flex; align-items: center; gap: 12px; color: var(--suave); font-size: 13px; margin: 18px 0; }
+.ou::before, .ou::after { content: ''; flex: 1; height: 1px; background: var(--borda); }

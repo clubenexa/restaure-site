@@ -8,7 +8,7 @@
 <meta property="og:title" content="Finalizar compra · Restaure"><meta property="og:description" content="Compre o desafio de 40 dias do Restaure.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo.css?v=1919c010">
+<link rel="stylesheet" href="/estilo.css?v=f2f572e9">
 </head><body class="pg-checkout">
 <div class="luzes" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="barra barra-checkout"><div class="cx">
@@ -37,6 +37,10 @@
 </section>
 <section class="painel" id="pagar" hidden>
 <h1>Pagamento</h1>
+<button type="button" id="carteira" class="botao-carteira"><span id="carteira-texto">Pagar com Apple Pay ou Google Pay</span></button>
+<p class="nota carteira-nota">Confirma com Face ID ou digital, sem digitar o cartão. Abre a página segura do Asaas, nossa instituição de pagamento.</p>
+<p id="carteira-erro" class="erro" role="alert" hidden></p>
+<p class="ou"><span>ou</span></p>
 <div class="abas" role="tablist">
 <button type="button" role="tab" id="aba-pix" class="aba atual" aria-selected="true">Pix</button>
 <button type="button" role="tab" id="aba-cartao" class="aba" aria-selected="false">Cartão de crédito</button>
@@ -137,6 +141,19 @@ function aba(qual) {
   document.getElementById('com-cartao').hidden = qual !== 'cartao';
 }
 document.getElementById('aba-pix').addEventListener('click', function () { aba('pix'); });
+var ua = navigator.userAgent, eApple = /iPhone|iPad|iPod|Macintosh/.test(ua), eAndroid = /Android/.test(ua);
+var textoCarteira = eAndroid ? 'Pagar com Google Pay' : eApple ? 'Pagar com Apple Pay' : 'Pagar com Apple Pay ou Google Pay';
+document.getElementById('carteira-texto').textContent = textoCarteira;
+document.getElementById('carteira').addEventListener('click', function () {
+  var b = this, t = document.getElementById('carteira-texto');
+  mostrar('carteira-erro', ''); b.disabled = true; t.textContent = 'Abrindo...';
+  chamar({ acao: 'carteira', token: token }).then(function (r) {
+    if (r.status === 'paga') { location.href = '/obrigado/?t=' + encodeURIComponent(token); return; }
+    if (r.url) { location.href = r.url; return; }
+    b.disabled = false; t.textContent = textoCarteira;
+    mostrar('carteira-erro', r.erro || 'Não deu certo agora. Pague com Pix ou cartão.');
+  });
+});
 document.getElementById('aba-cartao').addEventListener('click', function () { aba('cartao'); });
 function mostrarPix(r) {
   document.getElementById('qr').src = 'data:image/png;base64,' + r.pix.imagem;
