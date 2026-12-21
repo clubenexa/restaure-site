@@ -315,3 +315,9 @@ a.botao:hover { animation-play-state: paused; }
 .uniao .sub { opacity: 0; transition: opacity 0.5s ease; margin-top: 14px; }
 .uniao[data-fase="3"] .sub { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { a.botao, .uniao .uniao-chama { animation: none !important; } .uniao { height: auto; } .uniao + section { margin-top: 0; } .uniao-palco { position: static; height: auto; padding: 72px 0; } }
+
+/* Abas Pix / Cartão no checkout */
+.abas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin: 0 0 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); border: 1px solid var(--borda); }
+.aba { font: 700 15px/1 var(--corpo); color: var(--suave); background: transparent; border: 0; border-radius: 999px; padding: 12px 10px; cursor: pointer; }
+.aba.atual { background: var(--terracota); color: var(--creme); box-shadow: 0 6px 16px rgba(180, 83, 47, 0.25); }
+.formulario .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

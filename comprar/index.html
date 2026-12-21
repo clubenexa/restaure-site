@@ -8,7 +8,7 @@
 <meta property="og:title" content="Finalizar compra · Restaure"><meta property="og:description" content="Compre o desafio de 40 dias do Restaure.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo.css?v=a4634160">
+<link rel="stylesheet" href="/estilo.css?v=1919c010">
 </head><body class="pg-checkout">
 <div class="luzes" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="barra barra-checkout"><div class="cx">
@@ -26,17 +26,22 @@
 <form id="f" class="formulario" novalidate>
 <label>Nome completo<span class="campo"><input id="nome" name="nome" autocomplete="name" required maxlength="80" placeholder="Como está no seu documento"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></label>
 <label>E-mail<span class="campo"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="voce@exemplo.com"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><small>Confira antes de continuar: ele será o seu login.</small></label>
-<label>CPF<span class="campo"><input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" required maxlength="14" placeholder="000.000.000-00"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><small>Exigido para emitir a cobrança. Vai direto para o Asaas e não fica guardado conosco.</small></label>
+<label>CPF<span class="campo"><input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" required maxlength="14" placeholder="000.000.000-00"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><small>Exigido para emitir a cobrança. Vai para a instituição de pagamento e não fica guardado conosco.</small></label>
 <p id="erro" class="erro" role="alert" hidden></p>
 <button id="ir" class="botao" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="ir-texto">Ir para o pagamento</span></button>
-<div class="meios"><span><b>Pix</b> na hora</span><span><b>Cartão</b> de crédito</span><span><b>Boleto</b></span></div>
-<p class="nota">Na próxima etapa o Pix aparece aqui mesmo, com QR code e código para copiar. Depois de pagar, você cria a sua senha.</p>
+<div class="meios"><span><b>Pix</b> na hora</span><span><b>Cartão</b> de crédito</span></div>
+<p class="nota">Na próxima etapa você paga aqui mesmo, com Pix ou cartão. Depois de pagar, você cria a sua senha.</p>
 <p class="nota">Já pagou e fechou a página? <a href="/acesso/">Receba o link de acesso por e-mail</a>.</p>
 <p class="nota">Ao continuar você concorda com os <a href="/termos/">Termos de uso</a> e a <a href="/privacidade/">Política de Privacidade</a>.</p>
 </form>
 </section>
 <section class="painel" id="pagar" hidden>
-<h1>Pague com Pix</h1>
+<h1>Pagamento</h1>
+<div class="abas" role="tablist">
+<button type="button" role="tab" id="aba-pix" class="aba atual" aria-selected="true">Pix</button>
+<button type="button" role="tab" id="aba-cartao" class="aba" aria-selected="false">Cartão de crédito</button>
+</div>
+<div id="com-pix">
 <p class="sub">Abra o app do seu banco, escolha Pix e aponte a câmera para o código.</p>
 <div class="pix">
 <div class="qr"><img id="qr" alt="QR code do Pix" width="220" height="220"></div>
@@ -45,7 +50,23 @@
 <button id="copiar" class="botao" type="button"><span id="copiar-texto">Copiar código Pix</span></button>
 <p class="esperando" role="status"><span class="girando" aria-hidden="true"></span>Aguardando o pagamento. Esta página avança sozinha.</p>
 </div>
-<p class="nota">Prefere cartão de crédito ou boleto? <a id="outra" href="#" rel="noopener">Pagar na página do Asaas</a>, instituição de pagamento que processa a cobrança.</p>
+</div>
+<form id="com-cartao" class="formulario" novalidate hidden>
+<label>Número do cartão<span class="campo"><input id="c-numero" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></label>
+<label>Nome impresso no cartão<input id="c-titular" autocomplete="cc-name" maxlength="80" placeholder="Como aparece no cartão"></label>
+<div class="lado">
+<label>Validade<input id="c-validade" inputmode="numeric" autocomplete="cc-exp" maxlength="7" placeholder="MM/AA"></label>
+<label>CVV<input id="c-cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123"></label>
+</div>
+<div class="lado">
+<label>CEP<input id="c-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></label>
+<label>Número da casa<input id="c-casa" autocomplete="off" maxlength="10" placeholder="123"></label>
+</div>
+<label>Celular com DDD<input id="c-telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" placeholder="(11) 90000-0000"><small>CEP e celular são pedidos pela operadora do cartão contra fraude.</small></label>
+<p id="c-erro" class="erro" role="alert" hidden></p>
+<button id="c-ir" class="botao" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="c-ir-texto">Pagar R$ 37,00</span></button>
+<p class="nota">À vista, pagamento único. Os dados do cartão vão direto para a instituição de pagamento e não ficam guardados conosco.</p>
+</form>
 <p class="nota"><a id="refazer" href="#">Corrigir meus dados</a></p>
 </section>
 <aside class="resumo" aria-label="Resumo do pedido">
@@ -107,10 +128,19 @@ function esperar() {
     });
   }, 4000);
 }
+function aba(qual) {
+  ['pix', 'cartao'].forEach(function (a) {
+    var b = document.getElementById('aba-' + a), atual = a === qual;
+    b.classList.toggle('atual', atual); b.setAttribute('aria-selected', atual ? 'true' : 'false');
+  });
+  document.getElementById('com-pix').hidden = qual !== 'pix';
+  document.getElementById('com-cartao').hidden = qual !== 'cartao';
+}
+document.getElementById('aba-pix').addEventListener('click', function () { aba('pix'); });
+document.getElementById('aba-cartao').addEventListener('click', function () { aba('cartao'); });
 function mostrarPix(r) {
   document.getElementById('qr').src = 'data:image/png;base64,' + r.pix.imagem;
   document.getElementById('codigo').value = r.pix.copiaCola;
-  document.getElementById('outra').href = r.url || '#';
   document.getElementById('dados').hidden = true;
   document.getElementById('pagar').hidden = false;
   document.querySelector('.colunas').classList.add('pagando');
@@ -127,6 +157,30 @@ document.getElementById('refazer').addEventListener('click', function (ev) {
   ev.preventDefault(); clearTimeout(relogio); token = null;
   try { localStorage.removeItem('restaure:compra'); } catch (e) {}
   document.getElementById('pagar').hidden = true; document.getElementById('dados').hidden = false; document.querySelector('.colunas').classList.remove('pagando'); etapa(1);
+});
+function mascara(id, f) { var el = document.getElementById(id); el.addEventListener('input', function () { el.value = f(el.value.replace(/\D/g, '')); }); }
+mascara('c-numero', function (d) { return d.slice(0, 19).replace(/(\d{4})(?=\d)/g, '$1 '); });
+mascara('c-validade', function (d) { d = d.slice(0, 4); return d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; });
+mascara('c-cvv', function (d) { return d.slice(0, 4); });
+mascara('c-cep', function (d) { d = d.slice(0, 8); return d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d; });
+mascara('c-telefone', function (d) { d = d.slice(0, 11); return d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d; });
+function luhn(d) { if (!/^\d{13,19}$/.test(d)) return false; for (var s = 0, i = 0; i < d.length; i++) { var n = +d[d.length - 1 - i]; if (i % 2) { n *= 2; if (n > 9) n -= 9; } s += n; } return s % 10 === 0; }
+document.getElementById('c-numero').addEventListener('input', function () { this.parentNode.classList.toggle('valido', luhn(this.value.replace(/\D/g, ''))); });
+document.getElementById('com-cartao').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var v = function (id) { return document.getElementById(id).value; };
+  var numero = v('c-numero').replace(/\D/g, ''), val = v('c-validade').replace(/\D/g, '');
+  if (!luhn(numero)) return mostrar('c-erro', 'Confira o número do cartão.');
+  if (v('c-titular').trim().length < 3) return mostrar('c-erro', 'Digite o nome como está impresso no cartão.');
+  if (val.length !== 4) return mostrar('c-erro', 'Confira a validade (mês e ano).');
+  mostrar('c-erro', '');
+  var b = document.getElementById('c-ir'), bt = document.getElementById('c-ir-texto');
+  b.disabled = true; bt.textContent = 'Processando o pagamento...';
+  chamar({ acao: 'cartao', token: token, numero: numero, titular: v('c-titular'), mes: val.slice(0, 2), ano: val.slice(2), cvv: v('c-cvv'), cep: v('c-cep'), casa: v('c-casa'), telefone: v('c-telefone') }).then(function (r) {
+    b.disabled = false; bt.textContent = 'Pagar R$ 37,00';
+    if (r.status === 'paga' || r.status === 'analise') { document.getElementById('c-cvv').value = ''; document.getElementById('c-numero').value = ''; location.href = '/obrigado/?t=' + encodeURIComponent(token); return; }
+    mostrar('c-erro', r.erro || 'O cartão não foi aprovado. Confira os dados ou pague com Pix.');
+  });
 });
 // Quem volta para esta página com uma compra em aberto reencontra o mesmo Pix.
 if (token) chamar({ acao: 'situacao', token: token, pix: true }).then(function (r) {
@@ -145,7 +199,6 @@ document.getElementById('f').addEventListener('submit', function (ev) {
       token = r.token;
       try { localStorage.setItem('restaure:compra', r.token); } catch (e) {}
       if (r.pix) return mostrarPix(r);
-      if (r.url) { location.href = r.url; return; }
     }
     if (r.jaComprou) mostrar('erro', r.temConta ? 'Este e-mail já tem acesso ao Restaure. É só entrar no app com o seu e-mail e a sua senha.' : 'Este e-mail já tem uma compra paga. Mandamos para ele o link para criar a sua senha: confira a caixa de entrada e o spam.');
     else mostrar('erro', r.erro || 'Não deu certo agora. Tente de novo.');
