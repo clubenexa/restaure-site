@@ -37,10 +37,6 @@
 </section>
 <section class="painel" id="pagar" hidden>
 <h1>Pagamento</h1>
-<button type="button" id="carteira" class="botao-carteira"><span id="carteira-texto">Pagar com Apple Pay ou Google Pay</span></button>
-<p class="nota carteira-nota">Confirma com Face ID ou digital, sem digitar o cartão. Abre a página segura do Asaas, nossa instituição de pagamento.</p>
-<p id="carteira-erro" class="erro" role="alert" hidden></p>
-<p class="ou"><span>ou</span></p>
 <div class="abas" role="tablist">
 <button type="button" role="tab" id="aba-pix" class="aba atual" aria-selected="true">Pix</button>
 <button type="button" role="tab" id="aba-cartao" class="aba" aria-selected="false">Cartão de crédito</button>
@@ -144,8 +140,8 @@ document.getElementById('aba-pix').addEventListener('click', function () { aba('
 // No celular, o nome da carteira daquele aparelho. No computador (Mac ou Windows), os dois: depende do navegador.
 var ua = navigator.userAgent, eApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), eAndroid = /Android/.test(ua);
 var textoCarteira = eAndroid ? 'Pagar com Google Pay' : eApple ? 'Pagar com Apple Pay' : 'Pagar com Apple Pay ou Google Pay';
-document.getElementById('carteira-texto').textContent = textoCarteira;
-document.getElementById('carteira').addEventListener('click', function () {
+if (document.getElementById('carteira')) document.getElementById('carteira-texto').textContent = textoCarteira;
+if (document.getElementById('carteira')) document.getElementById('carteira').addEventListener('click', function () {
   var b = this, t = document.getElementById('carteira-texto');
   mostrar('carteira-erro', ''); b.disabled = true; t.textContent = 'Abrindo...';
   chamar({ acao: 'carteira', token: token }).then(function (r) {
