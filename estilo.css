@@ -329,3 +329,24 @@ a.botao:hover { animation-play-state: paused; }
 .carteira-nota { margin-top: 10px; text-align: center; }
 .ou { display: flex; align-items: center; gap: 12px; color: var(--suave); font-size: 13px; margin: 18px 0; }
 .ou::before, .ou::after { content: ''; flex: 1; height: 1px; background: var(--borda); }
+
+
+/* Página da VSL: só o vídeo até a hora da oferta */
+.pg-assistir [hidden] { display: none !important; }
+.topo-video { display: flex; justify-content: center; padding: 12px 0 0; }
+.topo-video .marca { font-size: 20px; gap: 7px; }
+.topo-video .marca svg { height: 24px; width: auto; }
+.assistir { padding: 10px 16px 24px; text-align: center; }
+.assistir h1 { font-size: clamp(19px, 5.2vw, 30px); line-height: 1.2; margin: 0 auto 12px; max-width: 22em; }
+.palco { position: relative; aspect-ratio: 9 / 16; height: min(820px, 100vh - 206px); height: min(820px, 100svh - 206px); min-height: 380px; max-width: 100%; margin: 0 auto; border-radius: 22px; overflow: hidden; background: var(--noite); box-shadow: 0 24px 60px rgba(59, 43, 36, 0.3); }
+.palco video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+.tampa { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(42, 29, 24, 0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: pointer; color: var(--creme); font: 700 17px/1.2 var(--corpo); }
+.tampa .play { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); animation: chamar 1.8s ease-in-out infinite; }
+.tampa b { background: rgba(42, 29, 24, 0.82); padding: 10px 18px; border-radius: 999px; }
+@keyframes chamar { 50% { transform: scale(1.08); } }
+.do-comeco { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; border: 1px solid rgba(251, 245, 236, 0.5); background: rgba(42, 29, 24, 0.82); color: var(--creme); border-radius: 999px; padding: 12px 20px; font: 500 15px/1 var(--corpo); cursor: pointer; }
+.logo-abaixo { padding: 4px 0 30px; text-align: center; animation: surgir 0.6s ease both; }
+.barra-compra { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); text-align: center; background: rgba(251, 245, 236, 0.94); border-top: 1px solid var(--borda); animation: surgir 0.5s ease both; }
+.barra-compra .botao { width: min(420px, 100%); }
+@keyframes surgir { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { .tampa .play, .logo-abaixo, .barra-compra { animation: none; } }
