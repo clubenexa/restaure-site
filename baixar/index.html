@@ -19,9 +19,17 @@
 <p class="rotulo">Desafio de 40 dias para casais</p>
 <h1 style="margin-bottom:12px">Qual é o seu celular?</h1>
 <p class="chamada" style="margin-left:auto;margin-right:auto">Toque no botão do seu aparelho.</p>
-<p style="margin:26px 0 14px"><a class="botao" style="display:block" href="https://apps.apple.com/br/app/restaure/id6848731476">Tenho iPhone</a></p>
-<p style="margin:0"><a class="botao" style="display:block" href="/desafio/">Tenho Android</a></p>
+<p style="margin:26px 0 14px"><a class="botao" style="display:block" data-ev="iphone" href="https://apps.apple.com/br/app/restaure/id6848731476">Tenho iPhone</a></p>
+<p style="margin:0"><a class="botao" style="display:block" data-ev="android" href="/desafio/">Tenho Android</a></p>
 </div></section></main>
+<script>
+// Link rastreável: /baixar?o=yt (YouTube), ?o=ig (Instagram)... Só conta a visita e o botão tocado; não guarda nada da pessoa.
+(function(){var A='restaure',U='https://qrswbqluchvaxojjfkka.supabase.co/functions/v1/origem';
+var o=(new URLSearchParams(location.search).get('o')||'').toLowerCase();if(!/^[a-z0-9-]{1,24}$/.test(o))o='direto';
+function m(e){try{fetch(U,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:A,origem:o,evento:e}),keepalive:true})}catch(x){}}
+m('visita');var b=document.querySelectorAll('a[data-ev]');for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){m(this.getAttribute('data-ev'))});
+})();
+</script>
 <footer><div class="cx">
 <div class="marca rod-marca"><svg viewBox="10 2 44 60" role="img" aria-label="Restaure"><g fill="none" stroke-linecap="round" stroke-width="4.5"><path d="M32 58 C20 52 15 41 25 32 C33 25 39 17 32 6" stroke="#E07A3F"/><path d="M32 58 C44 52 49 41 39 32 C31 25 25 17 32 6" stroke="#EDC77E"/></g></svg><span>Restaure</span></div>
 <div class="rod-links"><a href="/suporte/">Suporte</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="mailto:contato@apprestaure.com.br">contato@apprestaure.com.br</a></div>
