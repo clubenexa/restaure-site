@@ -138,6 +138,12 @@
 <div class="barra-compra" id="barra-compra" hidden><a class="botao" href="/comprar/">Quero começar os 40 dias</a></div>
 <noscript><p style="text-align:center"><a href="/desafio/">Conheça o desafio de 40 dias</a></p></noscript>
 <script>
+// Conta de onde veio quem abriu a aula: /assistir/?o=ig (Instagram @vozatalaia), ?o=nexa (@rafaelnexa). Sem "o" = direto.
+(function(){var o=(new URLSearchParams(location.search).get('o')||'').toLowerCase();if(!/^[a-z0-9-]{1,24}$/.test(o))o='direto';
+try{fetch('https://qrswbqluchvaxojjfkka.supabase.co/functions/v1/origem',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:'restaure',origem:o,evento:'aula'}),keepalive:true})}catch(x){}
+})();
+</script>
+<script>
 (function () {
   var MOMENTO = 263.9, v = document.getElementById('vsl'), tampa = document.getElementById('tampa'), texto = document.getElementById('tampa-texto');
   var comeco = document.getElementById('do-comeco'), tudo = document.getElementById('oferta-toda'), barra = document.getElementById('barra-compra');
