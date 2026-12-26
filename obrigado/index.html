@@ -9,6 +9,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css?v=3d3b435c">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), ok = /^[a-z0-9-]{1,24}$/, s = null, k = 'restaure:origem';
+  var o = (q.get('o') || q.get('utm_source') || '').toLowerCase(), c = (q.get('utm_campaign') || '').toLowerCase(), p = q.get('utm_content') || '';
+  if (o && c) o = (o + '-' + c).slice(0, 24);
+  try { s = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+  if (s && !(Date.now() - s.t < 2592e6)) s = null;
+  if (ok.test(o)) { s = { o: o, p: /^\d{5,30}$/.test(p) ? p : '', t: Date.now() }; try { localStorage.setItem(k, JSON.stringify(s)); } catch (e) {} }
+  if (!s) { var m = /(instagram|youtube|google|facebook)\./.exec((document.referrer || '').split('/')[2] || ''); s = { o: m ? { youtube: 'yt' }[m[1]] || m[1] : 'direto', p: '' }; }
+  window.origem = s;
+  window.contar = function (ev) {
+    var x = 'restaure:' + ev + ':' + s.o;
+    try { if (sessionStorage.getItem(x)) return; sessionStorage.setItem(x, '1'); } catch (e) {}
+    try { fetch('https://qrswbqluchvaxojjfkka.supabase.co/functions/v1/origem', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ app: 'restaure', origem: s.o, evento: ev }), keepalive: true }).catch(function () {}); } catch (e) {}
+  };
+})();
+</script>
 </head><body class="pg-checkout">
 <div class="luzes" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="barra barra-checkout"><div class="cx">
