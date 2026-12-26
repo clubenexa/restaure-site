@@ -8,7 +8,7 @@
 <meta property="og:title" content="Sua compra · Restaure"><meta property="og:description" content="Confirmação da compra do Restaure.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo.css?v=3d3b435c">
+<link rel="stylesheet" href="/estilo.css?v=9c62644c">
 <script>
 (function () {
   var q = new URLSearchParams(location.search), ok = /^[a-z0-9-]{1,24}$/, s = null, k = 'restaure:origem';
@@ -57,8 +57,14 @@
 <p class="rotulo">Tudo certo</p>
 <h1 id="pronto-titulo">Sua conta está criada</h1>
 <p id="pronto-texto"></p>
-<a class="botao" href="https://app.apprestaure.com.br">Entrar no app</a>
-<p class="nota">Tem iPhone? <a href="https://apps.apple.com/br/app/restaure/id6848731476" rel="noopener">Baixe o Restaure na App Store</a> e entre com o mesmo e-mail e senha.</p>
+<div id="no-iphone">
+<p><a class="botao" href="https://apps.apple.com/br/app/restaure/id6848731476" rel="noopener">Baixar no iPhone</a></p>
+<p class="nota"><b>Você já pagou: não assine de novo.</b> Ao abrir o app, toque em "Já tenho conta ou código de convite" e entre com o seu e-mail e a sua senha.</p>
+</div>
+<div id="no-navegador">
+<p><a class="botao" href="https://app.apprestaure.com.br">Entrar no app</a></p>
+<p class="nota" id="dica-android">No Android o Restaure abre no navegador, sem instalar nada. Entre com o seu e-mail e a sua senha.</p>
+</div>
 <p class="nota">Para o seu cônjuge participar, não precisa comprar de novo: dentro do app, em "Nós dois", você gera um código de convite.</p>
 </section>
 <section id="problema" hidden>
@@ -98,6 +104,11 @@ function pronto(email, existente) {
   document.getElementById('pronto-texto').textContent = existente
     ? 'O e-mail ' + email + ' já tinha uma conta conosco. O acesso ao Restaure foi liberado nela: entre com esse e-mail e a senha que você já usa.'
     : 'Entre no Restaure com o e-mail ' + email + ' e a senha que você acabou de criar.';
+  // O app só aparece aqui, depois da compra: cada aparelho vê o seu caminho; no computador aparecem os dois.
+  var ua = navigator.userAgent, iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  document.getElementById('no-iphone').hidden = android;
+  document.getElementById('no-navegador').hidden = iphone;
+  document.getElementById('dica-android').hidden = !android;
   tela('pronto');
 }
 var tentativas = 0;

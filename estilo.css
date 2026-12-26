@@ -272,6 +272,7 @@ footer p { margin: 0; }
 .pg-checkout .inclui svg, .pg-checkout .garantia svg { color: var(--tinta); }
 .pg-checkout .campo.valido input { border-color: rgba(59, 43, 36, 0.3); }
 .pg-checkout a { color: var(--tinta); }
+.pg-checkout a.botao { color: var(--creme); }
 
 /* Pix na nossa página */
 .pix { display: grid; gap: 16px; justify-items: center; margin-top: 22px; text-align: center; }
